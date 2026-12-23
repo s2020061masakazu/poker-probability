@@ -13,6 +13,7 @@
 - **スターティングハンド別勝率**：AA、AKs、AKo など全ハンド表記について勝率を集計
 - **対レンジ勝率**：ランダムハンド、重みつきレンジ、UTGオープニングレンジを想定した仮想レンジに対する勝率計算
 - **ハンド解析**：現在の役、ナッツ判定、各役への完成期待値、勝率増加率などをまとめて表示
+- **任意人数の勝率計算**：指定した複数ハンド（`AcAd`、`AKo`、`5h6h` など）同士の勝率を、ボード指定あり／なしでモンテカルロ法により計算。組み合わせ数が少ない場合は全列挙による厳密値も出力可能
 
 ## 内容
 
@@ -20,13 +21,21 @@
 - `01_hand_evaluation.ipynb` — 役判定
 - `02_win_rate.ipynb` — 勝率計算とスターティングハンド別勝率
 - `03_range_analysis.ipynb` — レンジ対決とハンド解析
-- `ポーカー.ipynb` — 分割前の元のNotebook
+- `multiway_equity.py` — 任意人数・任意ハンドの勝率計算（コマンドライン／モジュールとして利用可能）
 
 ## 使い方
 
 Jupyter Notebook で各Notebookを開き、上から順にセルを実行してください（`poker.py` と同じフォルダで実行）。標準ライブラリのみで動作します（クリップボード連携に `pyperclip` を使う箇所は任意）。
 
 カードは `'Ah'`（エース・ハート）、`'Td'`（10・ダイヤ）のような2文字表記で指定します。
+
+任意人数の勝率計算はコマンドラインからも実行できます。ハンドは具体的なカード（`AcAd`）、レンジ表記（`AKo`、`AKs`、`AA`）、不明な相手（`random`）が指定できます。
+
+```bash
+python multiway_equity.py AcAd AKo 5h6h
+python multiway_equity.py AcAd AKo 5h6h --board 5dKhTh
+python multiway_equity.py AcAd AKo 5h6h --board 5dKhTh --exact
+```
 
 ## 作者
 
